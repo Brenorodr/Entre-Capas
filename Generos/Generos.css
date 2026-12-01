@@ -693,3 +693,97 @@ img, video, iframe { max-width: 100%; }
         justify-content: flex-end;
     }
 }
+
+
+/* ACESSIBILIDADE DENTRO DO MENU HAMBURGUER */
+.menu_mobile .acessibilidade-menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    color: #FFFCF2;
+    background: transparent;
+}
+.menu_mobile .acessibilidade-menu-item .material-icons {
+    color: #E8622C;
+    font-size: 21px;
+}
+.menu_mobile .acessibilidade-menu-item .help_seta {
+    margin-left: auto;
+    color: #E8622C;
+}
+.menu_mobile .acessibilidade-menu-item:hover,
+.menu_mobile .acessibilidade-menu-item:focus-visible {
+    background: #303030;
+    outline: none;
+}
+.painel_acessibilidade_mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #E8622C;
+    border-radius: 10px;
+    background: #202020;
+    color: #FFFCF2;
+    box-sizing: border-box;
+}
+.painel_acessibilidade_mobile[hidden] {
+    display: none !important;
+}
+.painel_acessibilidade_mobile .titulo_acessibilidade_mobile {
+    color: #E8622C;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-align: center;
+}
+.painel_acessibilidade_mobile .rotulo_fonte_mobile {
+    font-size: .82rem;
+    color: #FFFCF2;
+}
+.painel_acessibilidade_mobile button {
+    min-height: 35px;
+    padding: 7px 9px;
+    border: 1px solid #51443c;
+    border-radius: 7px;
+    background: #303030;
+    color: #FFFCF2;
+    font: inherit;
+    font-size: .82rem;
+    cursor: pointer;
+}
+.painel_acessibilidade_mobile button:hover,
+.painel_acessibilidade_mobile button:focus-visible {
+    border-color: #E8622C;
+    outline: none;
+}
+.painel_acessibilidade_mobile > button {
+    width: 100%;
+    text-align: left;
+}
+.controles_fonte_mobile {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+.controles_fonte_mobile button {
+    min-width: 0;
+    text-align: center;
+}
+html[data-tema="escuro"] body {
+    background-color: #1E1E1E !important;
+    color: #F5F0EB !important;
+}
+html[data-tema="escuro"] body main,
+html[data-tema="escuro"] body article,
+html[data-tema="escuro"] body section,
+html[data-tema="escuro"] body .card,
+html[data-tema="escuro"] body .card-livro {
+    color: #F5F0EB;
+}

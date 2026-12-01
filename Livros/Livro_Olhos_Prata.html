@@ -103,7 +103,24 @@
         <a href="../forum.html" class="item_menu_mobile">Fórum</a>
         <a href="../Sobre_Projeto/Sobre_projeto.html" class="item_menu_mobile">Sobre</a>
         <a href="../Login_Cadastro/Entre_capas-cadastro.html" class="item_menu_mobile"><span class="material-icons" aria-hidden="true">person</span>Conta</a>
-            </div>
+            
+                <button type="button" class="item_menu_mobile acessibilidade-menu-item"
+                        data-acess-toggle aria-expanded="false" aria-controls="painel_acessibilidade_mobile">
+                    <span class="material-icons" aria-hidden="true">accessibility</span>
+                    <span>Acessibilidade</span>
+                    <span class="help_seta" aria-hidden="true">›</span>
+                </button>
+                <div class="painel_acessibilidade_mobile" id="painel_acessibilidade_mobile" hidden>
+                    <span class="titulo_acessibilidade_mobile">ACESSIBILIDADE</span>
+                    <button type="button" data-acess-theme>Alternar para escuro</button>
+                    <span class="rotulo_fonte_mobile">Tamanho da fonte</span>
+                    <div class="controles_fonte_mobile">
+                        <button type="button" data-acess-decrease aria-label="Diminuir fonte">A-</button>
+                        <button type="button" data-acess-reset>Resetar</button>
+                        <button type="button" data-acess-increase aria-label="Aumentar fonte">A+</button>
+                    </div>
+                </div>
+</div>
         </nav>
 
     </header>
@@ -542,6 +559,61 @@
         if (!menu.contains(e.target) && !botao.contains(e.target)) fechar();
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+})();
+</script>
+
+
+<script>
+(() => {
+    const menu = document.getElementById('menu_mobile');
+    if (!menu || menu.dataset.acessibilidadeInicializada === 'true') return;
+    menu.dataset.acessibilidadeInicializada = 'true';
+
+    const toggle = menu.querySelector('[data-acess-toggle]');
+    const painel = menu.querySelector('[data-acess-panel], #painel_acessibilidade_mobile');
+    const tema = menu.querySelector('[data-acess-theme]');
+    const raiz = document.documentElement;
+    let escala = 100;
+
+    if (!toggle || !painel || !tema) return;
+
+    toggle.addEventListener('click', (evento) => {
+        evento.stopPropagation();
+        const abrir = painel.hidden;
+        painel.hidden = !abrir;
+        toggle.setAttribute('aria-expanded', String(abrir));
+    });
+
+    painel.addEventListener('click', (evento) => evento.stopPropagation());
+
+    tema.addEventListener('click', () => {
+        const escuro = raiz.getAttribute('data-tema') !== 'escuro';
+        raiz.setAttribute('data-tema', escuro ? 'escuro' : 'claro');
+        tema.textContent = escuro ? 'Alternar para claro' : 'Alternar para escuro';
+    });
+
+    const aplicarEscala = (valor) => {
+        escala = Math.max(80, Math.min(200, valor));
+        raiz.style.fontSize = escala + '%';
+    };
+
+    menu.querySelector('[data-acess-decrease]')?.addEventListener('click', () => aplicarEscala(escala - 10));
+    menu.querySelector('[data-acess-increase]')?.addEventListener('click', () => aplicarEscala(escala + 10));
+    menu.querySelector('[data-acess-reset]')?.addEventListener('click', () => aplicarEscala(100));
+
+    const hamburguer = document.getElementById('button_hamburguer');
+    hamburguer?.addEventListener('click', () => {
+        if (!menu.classList.contains('aberto')) {
+            painel.hidden = true;
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+    });
+    document.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Escape') {
+            painel.hidden = true;
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+    });
 })();
 </script>
 
