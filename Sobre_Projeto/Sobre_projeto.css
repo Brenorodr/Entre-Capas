@@ -442,30 +442,23 @@ article p {
 /* FOOTER */
 
 footer {
-    grid-area: footer;
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
+    justify-content: center;
     gap: 20px;
     padding: 20px 35px;
-    background-color: #1E1E1E;
+    background: var(--escuro);
     color: white;
+    flex-wrap: wrap;
 }
 
 footer .logo {
     width: 45px;
     height: 45px;
-    object-fit: contain;
-    flex-shrink: 0;
 }
 
 footer .logo_txt {
     margin: 0;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 300;
-    line-height: 1;
-    color: white;
+    font-size: 0.9rem;
 }
 
 footer p {
@@ -476,26 +469,6 @@ footer p {
     font-weight: 300;
 }
 
-.footer-links {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    margin-left: auto;
-    margin-right: 80px;
-}
-
-.footer-links span {
-    color: white;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 300;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.footer-links span:hover {
-    color: #E8622C;
-}
 
 /* =========================
    RESPONSIVO (só conteúdo e rodapé)
@@ -688,3 +661,218 @@ img, video, iframe { max-width: 100%; }
 
 @media (max-width: 800px) { main, .conteudo-sobre, .sobre-container { width: 100%; max-width: 100%; min-width: 0; } .sobre-container, .conteudo-sobre { padding-inline: 18px; } }
 @media (max-width: 600px) { main, .sobre-container, .conteudo-sobre { padding-inline: 12px; } }
+
+
+/* =========================================================
+   AJUSTES FINAIS — RESPONSIVIDADE EXCLUSIVA SOBRE O PROJETO
+   Mantém o layout desktop e estabiliza tablets/celulares.
+   ========================================================= */
+@media (max-width: 1200px) {
+    .header {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .header_esquerda {
+        flex: 0 1 auto;
+        min-width: 0;
+        justify-content: flex-start;
+    }
+
+    .nav {
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        margin-left: auto;
+    }
+
+    .container_direita {
+        flex-wrap: nowrap;
+    }
+
+    .container_pesquisa {
+        order: 3;
+        flex: 1 0 100%;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .main {
+        width: 100%;
+        max-width: 900px;
+        min-width: 0;
+        padding: 34px 24px 50px;
+    }
+
+    article {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .footer-links {
+        margin-left: auto;
+        margin-right: 0;
+        gap: clamp(14px, 2.5vw, 30px);
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: row !important;
+        justify-content: space-between;
+        gap: 10px 12px;
+        padding: 10px 16px;
+    }
+
+    .header_esquerda {
+        flex: 0 1 auto;
+    }
+
+    .header .logo {
+        width: 54px;
+        height: 54px;
+    }
+
+    .nav {
+        margin-left: auto;
+    }
+
+    .main {
+        padding: 28px 18px 42px;
+    }
+
+    .main > h1:first-child {
+        font-size: .8rem;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    article {
+        padding: 28px 26px 32px;
+        border-radius: 13px;
+    }
+
+    article > h1 {
+        font-size: 1.08rem;
+        line-height: 1.5;
+        flex-wrap: wrap;
+    }
+
+    article p {
+        font-size: .9rem;
+        line-height: 1.75;
+        overflow-wrap: anywhere;
+    }
+
+    footer {
+        justify-content: center;
+        text-align: center;
+        padding: 20px 18px;
+        gap: 14px 18px;
+    }
+
+    .footer-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 4px 0 0;
+        gap: 12px 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 9px 12px;
+        gap: 9px;
+    }
+
+    .header .logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    .voltar_home {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+        margin-right: 1px;
+    }
+
+    .creditos {
+        width: auto;
+        min-width: 76px;
+        height: 32px;
+        padding: 4px 7px;
+        font-size: .76rem;
+    }
+
+    .button_hamburguer {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+
+    .container_pesquisa {
+        height: 36px;
+    }
+
+    .barra_pesquisa {
+        font-size: .72rem;
+    }
+
+    .main {
+        padding: 22px 12px 34px;
+    }
+
+    .main > h1:first-child {
+        font-size: .74rem;
+    }
+
+    article {
+        padding: 22px 17px 26px;
+    }
+
+    article > h1 {
+        gap: 7px;
+        font-size: .92rem;
+        letter-spacing: .4px;
+    }
+
+    article > h1 .material-icons {
+        font-size: 23px;
+    }
+
+    article p {
+        margin: 19px 0;
+        font-size: .82rem;
+        line-height: 1.7;
+    }
+
+    .exemplo {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .exemplo p {
+        font-size: .82rem;
+    }
+
+    footer {
+        flex-direction: column;
+        padding: 18px 14px;
+    }
+
+    .footer-links {
+        gap: 10px 18px;
+    }
+}
+
+@media (max-width: 360px) {
+    .header { padding-inline: 8px; }
+    .header .logo { width: 42px; height: 42px; }
+    .voltar_home { width: 32px; height: 32px; flex-basis: 32px; }
+    .creditos { min-width: 70px; font-size: .7rem; }
+    .button_hamburguer { width: 36px; height: 36px; flex-basis: 36px; }
+    article { padding-inline: 14px; }
+}

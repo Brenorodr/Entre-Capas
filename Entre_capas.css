@@ -398,6 +398,13 @@ body {
     text-shadow: 0 2px 5px rgba(0,0,0,.45);
 }
 
+.genero-card {
+    background-color: #E8622C;
+    color: white;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+}
 .scroll_livros{
     justify-items: center;
     align-items: center;

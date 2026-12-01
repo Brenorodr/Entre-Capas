@@ -670,3 +670,26 @@ img, video, iframe { max-width: 100%; }
 
 @media (max-width: 900px) { .pagina-genero { width: min(100% - 32px, 1000px); margin-inline: auto; } .genero-livros { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); } }
 @media (max-width: 600px) { .pagina-genero { width: calc(100% - 24px); padding: 22px 0; } .livro-card { min-width: 0; } }
+
+/* AJUSTE: mantém o logo e o botão de voltar à esquerda no mobile */
+@media (max-width: 600px) {
+    .header {
+        flex-direction: row !important;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header_esquerda {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: flex-start;
+        margin-right: auto;
+    }
+
+    .nav {
+        flex: 0 0 auto;
+        margin-left: auto;
+        justify-content: flex-end;
+    }
+}
