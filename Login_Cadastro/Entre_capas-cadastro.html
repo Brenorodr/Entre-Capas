@@ -30,7 +30,7 @@
 
                 <div class="traco"></div>
 
-                <h2>Bem-vindo ao <span>Entre Capas</span></h2>
+                <h2>Bem-vindo ao <span>Entre Capas!</span></h2>
 
                 <p class="lateral_frase">Troque histórias. Descubra novos mundos.</p>
 
@@ -119,6 +119,72 @@
                         <div class="entrada">
                             <span class="material-icons" aria-hidden="true">location_on</span>
                             <input id="cep" type="text" inputmode="numeric" placeholder="00000-000" autocomplete="postal-code" maxlength="9" required>
+                        </div>
+                        <p id="status_cep" role="status" aria-live="polite"></p>
+                        <span class="erro" aria-live="polite"></span>
+                    </div>
+                    
+                    <div class="campo">
+                        <label for="logradouro">Logradouro *</label>
+                        <div class="entrada">
+                            <span class="material-icons">home</span>
+                            <input id="logradouro" type="text" placeholder="Rua, avenida..." required>
+                        </div>
+                        <span class="erro" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label label for="numero">Número *</label>
+                        <div class="entrada">
+                            <span class="material-icons" aria-hidden="true">pin</span>
+                            <input id="numero" type="text"
+                                placeholder="Número da residência"
+                                required>
+                        </div>
+                        <span class="erro" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="complemento">Complemento</label>
+                        <div class="entrada">
+                            <span class="material-icons" aria-hidden="true">apartment</span>
+                            <input id="complemento" type="text"
+                                placeholder="Apartamento, bloco..."
+                             autocomplete="address-line2">
+                         </div>
+                        <span class="erro" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="bairro">Bairro *</label>
+                        <div class="entrada">
+                            <span class="material-icons" aria-hidden="true">location_city</span>
+                            <input id="bairro" type="text"
+                                placeholder="Seu bairro"
+                                autocomplete="address-level3" required>
+                        </div>
+                        <span class="erro" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cidade">Cidade *</label>
+                        <div class="entrada">
+                            <span span class="material-icons" aria-hidden="true">location_on</span>
+                            <input id="cidade" type="text"
+                                placeholder="Sua cidade"
+                                autocomplete="address-level2" required>
+                        </div>
+                        <span class="erro" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estado">Estado *</label>
+                        <div class="entrada">
+                            <span class="material-icons" aria-hidden="true">map</span>
+                            <input id="estado" type="text"
+                                placeholder="UF"
+                                maxlength="2"
+                                autocomplete="address-level1" required>
                         </div>
                         <span class="erro" aria-live="polite"></span>
                     </div>

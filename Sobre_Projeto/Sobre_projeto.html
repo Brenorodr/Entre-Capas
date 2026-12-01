@@ -39,6 +39,10 @@
 
         <div class="header_esquerda">
 
+            <a href="../index.html" class="voltar_home" aria-label="Voltar para a página inicial" title="Voltar para a página inicial">
+                <span class="material-icons" aria-hidden="true">arrow_back</span>
+            </a>
+
             <a href="../index.html" class="logo_link" title="Voltar para a página inicial">
 
                 <img
@@ -119,6 +123,17 @@
 
             </div>
 
+        
+            <button class="button_hamburguer" id="button_hamburguer" type="button"
+                aria-label="Abrir menu" aria-expanded="false" aria-controls="menu_mobile">
+                <span class="material-icons" aria-hidden="true">menu</span>
+            </button>
+            <div class="menu_mobile" id="menu_mobile" aria-hidden="true">
+                <a href="../index.html#livros" class="item_menu_mobile">Livros</a>
+        <a href="../forum.html" class="item_menu_mobile">Fórum</a>
+        <a href="../Sobre_Projeto/Sobre_projeto.html" class="item_menu_mobile">Sobre</a>
+        <a href="../Login_Cadastro/Entre_capas-cadastro.html" class="item_menu_mobile"><span class="material-icons" aria-hidden="true">person</span>Conta</a>
+            </div>
         </nav>
 
     </header>
@@ -246,6 +261,34 @@
 
     </footer>
 
+
+
+<script>
+(() => {
+    const botao = document.getElementById('button_hamburguer');
+    const menu = document.getElementById('menu_mobile');
+    if (!botao || !menu) return;
+    const fechar = () => {
+        menu.classList.remove('aberto');
+        botao.setAttribute('aria-expanded', 'false');
+        botao.setAttribute('aria-label', 'Abrir menu');
+        menu.setAttribute('aria-hidden', 'true');
+        botao.querySelector('.material-icons').textContent = 'menu';
+    };
+    botao.addEventListener('click', () => {
+        const aberto = menu.classList.toggle('aberto');
+        botao.setAttribute('aria-expanded', String(aberto));
+        botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+        menu.setAttribute('aria-hidden', String(!aberto));
+        botao.querySelector('.material-icons').textContent = aberto ? 'close' : 'menu';
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', fechar));
+    document.addEventListener('click', e => {
+        if (!menu.contains(e.target) && !botao.contains(e.target)) fechar();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+})();
+</script>
 
 </body>
 

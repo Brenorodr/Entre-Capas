@@ -82,3 +82,41 @@ livros.forEach(livro => {
 
 // ROLAGEM DOS LIVROS
 
+
+
+// MENU HAMBURGUER — TABLETS E CELULARES
+const botaoHamburguer = document.getElementById('button_hamburguer');
+const menuMobile = document.getElementById('menu_mobile');
+
+if (botaoHamburguer && menuMobile) {
+    function fecharMenuMobile() {
+        menuMobile.classList.remove('aberto');
+        botaoHamburguer.setAttribute('aria-expanded', 'false');
+        botaoHamburguer.setAttribute('aria-label', 'Abrir menu');
+        menuMobile.setAttribute('aria-hidden', 'true');
+        botaoHamburguer.querySelector('.material-icons').textContent = 'menu';
+    }
+
+    botaoHamburguer.addEventListener('click', () => {
+        const estaAberto = menuMobile.classList.toggle('aberto');
+
+        botaoHamburguer.setAttribute('aria-expanded', String(estaAberto));
+        botaoHamburguer.setAttribute('aria-label', estaAberto ? 'Fechar menu' : 'Abrir menu');
+        menuMobile.setAttribute('aria-hidden', String(!estaAberto));
+        botaoHamburguer.querySelector('.material-icons').textContent = estaAberto ? 'close' : 'menu';
+    });
+
+    menuMobile.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', fecharMenuMobile);
+    });
+
+    document.addEventListener('click', (evento) => {
+        if (!menuMobile.contains(evento.target) && !botaoHamburguer.contains(evento.target)) {
+            fecharMenuMobile();
+        }
+    });
+
+    document.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Escape') fecharMenuMobile();
+    });
+}

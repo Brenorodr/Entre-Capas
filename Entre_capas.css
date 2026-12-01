@@ -127,7 +127,13 @@ body {
     object-fit: contain;
 }
 
+.button_hamburguer,
+.menu_mobile {
+    display: none;
+}
+
 .nav {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 20px;
@@ -1287,6 +1293,126 @@ footer span:hover {
         gap: 8px;
     }
 
+    /* CABEÇALHO MOBILE: créditos + hamburger na primeira linha */
+    .header {
+        position: relative;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .header_esquerda {
+        align-self: auto;
+        justify-content: flex-start;
+        width: auto;
+    }
+
+    .container_pesquisa {
+        order: 3;
+        flex: 1 0 100%;
+    }
+
+    .nav {
+        width: auto;
+        margin-left: auto;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+
+    .nav > .nav_buttons {
+        display: none;
+    }
+
+    .container_direita {
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .button_hamburguer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: #252525;
+        color: #F5F0EB;
+        cursor: pointer;
+    }
+
+    .button_hamburguer .material-icons {
+        font-size: 27px;
+    }
+
+    .button_hamburguer:hover,
+    .button_hamburguer[aria-expanded="true"] {
+        background: #E8622C;
+    }
+
+    .menu_mobile {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        top: calc(100% - 2px);
+        right: 14px;
+        z-index: 10000;
+        width: min(230px, calc(100vw - 28px));
+        padding: 10px;
+        background: #1E1E1E;
+        border: 1px solid #E8622C;
+        border-radius: 0 0 13px 13px;
+        box-shadow: 0 12px 28px rgba(0,0,0,.35);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity .2s ease, transform .2s ease, visibility .2s;
+    }
+
+    .menu_mobile.aberto {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .item_menu_mobile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        color: #F5F0EB;
+        font-family: 'Poppins', sans-serif;
+        font-size: .95rem;
+        text-decoration: none;
+    }
+
+    .item_menu_mobile .material-icons {
+        color: #E8622C;
+    }
+
+    .item_menu_mobile:hover,
+    .item_menu_mobile:focus-visible {
+        background: #292929;
+        color: #E8622C;
+        outline: none;
+    }
+
+    /* O menu flutuante antigo fica apenas no desktop */
+    .menu_flutuante {
+        display: none;
+    }
+
     /* BANNER */
     .banner {
         height: clamp(280px, 55vw, 380px);
@@ -1358,22 +1484,6 @@ footer span:hover {
     .footer-links {
         margin: 0;
         gap: 16px;
-    }
-
-    /* BOTÕES FLUTUANTES */
-    .menu_flutuante {
-        right: 14px;
-        bottom: 14px;
-    }
-
-    .button_help {
-        width: 55px;
-        height: 55px;
-    }
-
-    .conteudo_help {
-        right: 65px;
-        width: min(290px, calc(100vw - 90px));
     }
 
     .acess_block {
@@ -1687,4 +1797,169 @@ img {
     width: 28px;
     height: 28px;
     object-fit: contain;
+}
+
+
+/* AJUSTES DO MENU MOBILE E DOS CARDS DE GÊNEROS */
+@media (max-width: 768px) {
+    /* No mobile, o acesso à conta fica dentro do hamburger */
+    .header_usuario {
+        display: none !important;
+    }
+
+    /* As imagens ocupam todo o card, sem ficar como miniaturas */
+    .generos {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .generos .img_generos {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        aspect-ratio: auto;
+        object-fit: cover;
+        border-radius: inherit;
+    }
+}
+
+
+/* CORREÇÃO DEFINITIVA: imagens dos gêneros preenchem o card em todos os breakpoints */
+@media (max-width: 1200px) {
+    .generos {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .generos .img_generos {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100% !important;
+        max-width: none !important;
+        height: 100% !important;
+        aspect-ratio: auto;
+        object-fit: cover;
+        border-radius: inherit;
+    }
+}
+
+
+/* ===== RESPONSIVIDADE GLOBAL E MENU HAMBURGUER ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
+img, video, iframe { max-width: 100%; }
+.button_hamburguer, .menu_mobile { display: none; }
+
+@media (max-width: 1200px) {
+  .header {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    width: 100%;
+    max-width: 100%;
+    padding: 10px 18px;
+  }
+  .header_esquerda { flex: 0 0 auto; min-width: 0; }
+  .container_pesquisa {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+  }
+  .nav {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-left: auto;
+    min-width: 0;
+  }
+  .nav > .nav_buttons { display: none !important; }
+  .container_direita { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .header_usuario, .nav > a[title*="conta"], .nav > a[title*="Conta"], #imagem_conta { display: none !important; }
+  .creditos { display: inline-flex !important; align-items: center; white-space: nowrap; }
+  .button_hamburguer {
+    display: inline-flex;
+    flex: 0 0 42px;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #fff;
+    background: #E8622C;
+    cursor: pointer;
+  }
+  .button_hamburguer .material-icons { font-size: 26px; }
+  .menu_mobile {
+    position: absolute;
+    top: calc(100% - 1px);
+    right: 14px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: min(245px, calc(100vw - 28px));
+    padding: 10px;
+    border: 1px solid #E8622C;
+    border-radius: 0 0 12px 12px;
+    background: #1E1E1E;
+    box-shadow: 0 12px 28px rgba(0,0,0,.3);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-7px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+  }
+  .menu_mobile.aberto { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+  .item_menu_mobile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: #FFFCF2;
+    text-decoration: none;
+    font: 500 .95rem 'Poppins', sans-serif;
+  }
+  .item_menu_mobile .material-icons { color: #E8622C; }
+  .item_menu_mobile:hover, .item_menu_mobile:focus-visible { background: #303030; outline: none; }
+  .menu_flutuante { display: none !important; }
+  .voltar_home { flex: 0 0 36px; }
+}
+@media (max-width: 600px) {
+  .header { padding: 9px 12px; gap: 9px; }
+  .header .logo { width: 52px; height: 52px; }
+  .button_hamburguer { width: 40px; height: 40px; flex-basis: 40px; }
+  .container_pesquisa { height: 36px; }
+  .menu_mobile { right: 10px; }
+  .voltar_home { width: 34px; height: 34px; flex-basis: 34px; }
+}
+@media (max-width: 380px) {
+  .header { padding-left: 9px; padding-right: 9px; }
+  .header .logo { width: 46px; height: 46px; }
+  .creditos { font-size: .82rem; padding: 6px 8px; }
+}
+
+/* BANNER ALTERNATIVO PARA TABLETS E CELULARES */
+@media (max-width: 768px) {
+    .banner {
+        background-image: url("IMG/banner celular.jpg");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center center;
+    }
 }

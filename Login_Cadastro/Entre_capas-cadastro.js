@@ -82,6 +82,11 @@ const regras = {
     cpf: (v) => cpfValido(v) || 'CPF inválido.',
     nascimento: (v) => dataValida(v) || 'Use o formato dd/mm/aaaa.',
     cep: (v) => soNumeros(v).length === 8 || 'O CEP deve ter 8 dígitos.',
+    logradouro: (v) => v.trim() !== '' || 'Informe o logradouro.',
+    numero: (v) => v.trim() !== '' || 'Informe o número da residência.',
+    bairro: (v) => v.trim() !== '' || 'Informe o bairro.',
+    cidade: (v) => v.trim() !== '' || 'Informe a cidade.',
+    estado: (v) => /^[A-Za-z]{2}$/.test(v.trim()) || 'Informe uma UF válida.',
     senha: (v) => (v.length >= 8 && v.length <= 15 && /[0-9]/.test(v) && /[a-z]/.test(v) && /[A-Z]/.test(v) && /[\W_]/.test(v)) || 'Use de 8 a 15 caracteres, com maiúscula, minúscula, número e símbolo.',
     confirmar: (v) => v === el('senha').value || 'As senhas não coincidem.'
 };
@@ -145,6 +150,15 @@ formulario.addEventListener('submit', (e) => {
         cep: el('cep').value,
         senha: el('senha').value,
         coins: 0
+        cep: el('cep').value,
+        logradouro: el('logradouro').value.trim(),
+        numero: el('numero').value.trim(),
+        complemento: el('complemento').value.trim(),
+        bairro: el('bairro').value.trim(),
+        cidade: el('cidade').value.trim(),
+        estado: el('estado').value.trim().toUpperCase(),
+        senha: el('senha').value,
+        coins: 0
     };
 
     const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
@@ -165,3 +179,56 @@ formulario.addEventListener('submit', (e) => {
         window.location.href = 'Entre_capas-login.html';
     }, 1500);
 });
+
+
+/* ---------- CONSULTA VIACEP ---------- */
+
+const statusCep = el('status_cep');
+let ultimoCepConsultado = '';
+
+async function buscarEnderecoPorCep() {
+    const cep = soNumeros(el('cep').value);
+
+    if (cep.length !== 8) {
+        ultimoCepConsultado = '';
+        if (statusCep) statusCep.textContent = '';
+        return;
+    }
+
+    // Evita consultar várias vezes o mesmo CEP
+    if (cep === ultimoCepConsultado) return;
+
+    ultimoCepConsultado = cep;
+
+    if (statusCep) statusCep.textContent = 'Consultando CEP...';
+
+    try {
+        const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+
+        if (!resposta.ok) {
+            throw new Error('Erro na consulta');
+        }
+
+        const dados = await resposta.json();
+
+        if (dados.erro) {
+            if (statusCep) statusCep.textContent = 'CEP não encontrado.';
+            return;
+        }
+
+        el('logradouro').value = dados.logradouro || '';
+        el('bairro').value = dados.bairro || '';
+        el('cidade').value = dados.localidade || '';
+        el('estado').value = dados.uf || '';
+
+        if (statusCep) statusCep.textContent = 'Endereço preenchido com sucesso!';
+
+    } catch (erro) {
+        if (statusCep) {
+            statusCep.textContent = 'Não foi possível consultar o CEP. Tente novamente.';
+        }
+    }
+}
+
+// Consulta quando o CEP estiver completo
+el('cep').addEventListener('input', buscarEnderecoPorCep);

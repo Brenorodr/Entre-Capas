@@ -23,6 +23,10 @@ body {
     background-color: var(--cor-fundo);
     color: var(--cor-texto);
     font-family: 'Poppins', sans-serif;
+    background-size: 500px;
+    background-position: center;
+    background-repeat: repeat;
+    background-image: url("Tela de fundo/Imagem de fundo.jpg");
 }
 
 .pagina {
