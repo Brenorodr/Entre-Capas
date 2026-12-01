@@ -148,9 +148,6 @@ formulario.addEventListener('submit', (e) => {
         cpf: el('cpf').value,
         nascimento: el('nascimento').value,
         cep: el('cep').value,
-        senha: el('senha').value,
-        coins: 0
-        cep: el('cep').value,
         logradouro: el('logradouro').value.trim(),
         numero: el('numero').value.trim(),
         complemento: el('complemento').value.trim(),
@@ -185,8 +182,10 @@ formulario.addEventListener('submit', (e) => {
 
 const statusCep = el('status_cep');
 let ultimoCepConsultado = '';
+let consultaAtual = 0;
 
 async function buscarEnderecoPorCep() {
+    const idConsulta = ++consultaAtual;
     const cep = soNumeros(el('cep').value);
 
     if (cep.length !== 8) {
@@ -195,24 +194,27 @@ async function buscarEnderecoPorCep() {
         return;
     }
 
-    // Evita consultar várias vezes o mesmo CEP
+    // Evita repetir a consulta do mesmo CEP
     if (cep === ultimoCepConsultado) return;
 
     ultimoCepConsultado = cep;
-
     if (statusCep) statusCep.textContent = 'Consultando CEP...';
 
     try {
         const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
 
         if (!resposta.ok) {
-            throw new Error('Erro na consulta');
+            throw new Error(`Erro HTTP: ${resposta.status}`);
         }
 
         const dados = await resposta.json();
 
+        // Ignora respostas antigas se o usuário já digitou outro CEP
+        if (idConsulta !== consultaAtual) return;
+
         if (dados.erro) {
-            if (statusCep) statusCep.textContent = 'CEP não encontrado.';
+            ultimoCepConsultado = '';
+            if (statusCep) statusCep.textContent = 'CEP não encontrado. Confira os números.';
             return;
         }
 
@@ -221,14 +223,26 @@ async function buscarEnderecoPorCep() {
         el('cidade').value = dados.localidade || '';
         el('estado').value = dados.uf || '';
 
+        ['logradouro', 'bairro', 'cidade', 'estado'].forEach((id) => {
+            const campo = el(id).closest('.campo');
+            campo.classList.remove('invalido');
+            campo.querySelector('.erro').textContent = '';
+            el(id).setAttribute('aria-invalid', 'false');
+        });
+
         if (statusCep) statusCep.textContent = 'Endereço preenchido com sucesso!';
 
     } catch (erro) {
+        if (idConsulta !== consultaAtual) return;
+
+        // Permite repetir a consulta do mesmo CEP após uma falha de rede
+        ultimoCepConsultado = '';
         if (statusCep) {
             statusCep.textContent = 'Não foi possível consultar o CEP. Tente novamente.';
         }
+        console.error('Erro ao consultar o ViaCEP:', erro);
     }
 }
 
-// Consulta quando o CEP estiver completo
+// A máscara do CEP é aplicada antes desta consulta
 el('cep').addEventListener('input', buscarEnderecoPorCep);

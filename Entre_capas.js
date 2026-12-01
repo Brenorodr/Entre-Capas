@@ -120,3 +120,108 @@ if (botaoHamburguer && menuMobile) {
         if (evento.key === 'Escape') fecharMenuMobile();
     });
 }
+
+// BARRA DE PESQUISA — CATÁLOGO CARREGADO DO JSON
+const campoPesquisa = document.getElementById('barra_pesquisa');
+const botaoPesquisa = document.getElementById('button_pesquisa');
+const areaResultados = document.getElementById('resultados_pesquisa');
+
+let catalogoLivros = [];
+
+function normalizarTexto(texto) {
+    return texto
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+}
+
+async function carregarLivros() {
+    try {
+        const resposta = await fetch('Dados/livros.json');
+
+        if (!resposta.ok) {
+            throw new Error(`Não foi possível carregar o catálogo (${resposta.status}).`);
+        }
+
+        catalogoLivros = await resposta.json();
+    } catch (erro) {
+        console.error('Erro ao carregar os livros:', erro);
+    }
+}
+
+function pesquisarLivros() {
+    if (!campoPesquisa || !areaResultados) return;
+
+    const termo = normalizarTexto(campoPesquisa.value);
+    areaResultados.replaceChildren();
+
+    if (!termo) {
+        areaResultados.classList.remove('visivel');
+        return;
+    }
+
+    const encontrados = catalogoLivros.filter((livro) => {
+        const informacoes = normalizarTexto(
+            `${livro.titulo} ${livro.autor} ${livro.genero}`
+        );
+        return informacoes.includes(termo);
+    });
+
+    if (encontrados.length === 0) {
+        const mensagem = document.createElement('p');
+        mensagem.className = 'mensagem_pesquisa';
+        mensagem.textContent = 'Nenhum livro encontrado.';
+        areaResultados.appendChild(mensagem);
+    } else {
+        encontrados.forEach((livro) => {
+            const link = document.createElement('a');
+            link.className = 'resultado_livro';
+            link.href = livro.pagina;
+
+            const titulo = document.createElement('strong');
+            titulo.textContent = livro.titulo;
+
+            const detalhes = document.createElement('span');
+            detalhes.textContent = `${livro.autor} · ${livro.genero}`;
+
+            link.append(titulo, detalhes);
+            areaResultados.appendChild(link);
+        });
+    }
+
+    areaResultados.classList.add('visivel');
+}
+
+if (campoPesquisa && areaResultados) {
+    campoPesquisa.addEventListener('input', pesquisarLivros);
+
+    campoPesquisa.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Enter') {
+            evento.preventDefault();
+            pesquisarLivros();
+        }
+
+        if (evento.key === 'Escape') {
+            campoPesquisa.value = '';
+            pesquisarLivros();
+            areaResultados.classList.remove('visivel');
+        }
+    });
+
+    if (botaoPesquisa) {
+        botaoPesquisa.addEventListener('click', pesquisarLivros);
+    }
+
+    document.addEventListener('click', (evento) => {
+        if (!evento.target.closest('.container_pesquisa')) {
+            areaResultados.classList.remove('visivel');
+        }
+    });
+
+    campoPesquisa.addEventListener('focus', () => {
+        if (campoPesquisa.value.trim()) pesquisarLivros();
+    });
+}
+
+carregarLivros();

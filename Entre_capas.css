@@ -1963,3 +1963,53 @@ img, video, iframe { max-width: 100%; }
         background-position: center center;
     }
 }
+
+
+/* ===== RESULTADOS DA PESQUISA ===== */
+.container_pesquisa { position: relative; }
+
+.resultados_pesquisa {
+    display: none;
+    position: absolute;
+    top: calc(100% + 9px);
+    left: 0;
+    right: 0;
+    z-index: 12000;
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 7px;
+    border: 1px solid #DED4C7;
+    border-radius: 12px;
+    background: #FFFCF2;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+}
+
+.resultados_pesquisa.visivel { display: block; }
+
+.resultado_livro {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #353434;
+    text-decoration: none;
+    transition: background .18s ease;
+}
+
+.resultado_livro + .resultado_livro { border-top: 1px solid #E9DFD3; }
+.resultado_livro strong {
+    font-family: 'Poppins', sans-serif;
+    font-size: .9rem;
+    font-weight: 600;
+}
+.resultado_livro span, .mensagem_pesquisa {
+    color: #77716B;
+    font-family: 'Poppins', sans-serif;
+    font-size: .78rem;
+}
+.resultado_livro:hover, .resultado_livro:focus-visible {
+    background: #F1E6D9;
+    outline: none;
+}
+.mensagem_pesquisa { margin: 0; padding: 12px; }

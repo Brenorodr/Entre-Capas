@@ -1,0 +1,26 @@
+[
+    {
+        "titulo": "Avatar: A Lenda de Aang",
+        "autor": "Gene Luen Yang",
+        "genero": "Fantasia",
+        "pagina": "Livros/livro_avatar.html"
+    },
+    {
+        "titulo": "Quarta Asa",
+        "autor": "Rebecca Yarros",
+        "genero": "Fantasia",
+        "pagina": "Livros/Livro_Quarta_Asa.html"
+    },
+    {
+        "titulo": "Romeu e Julieta",
+        "autor": "William Shakespeare",
+        "genero": "Romance",
+        "pagina": "Livros/Livro_Romeu_Julieta.html"
+    },
+    {
+        "titulo": "Five Nights at Freddy's: Olhos Prateados",
+        "autor": "Scott Cawthon",
+        "genero": "Terror",
+        "pagina": "Livros/Livro_Olhos_Prata.html"
+    }
+]
